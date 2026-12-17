@@ -1,0 +1,317 @@
+{
+  "info": {
+    "name": "Smart Hospital Appointment & Patient Management System",
+    "description": "Complete REST API collection for Departments, Doctors, Patients, Appointments, Medical Records, and Payments.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Module 1 - Department Management",
+      "item": [
+        {
+          "name": "Add Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/departments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"Cardiology\",\n  \"description\": \"Heart and cardiovascular treatment\",\n  \"floorNumber\": 2,\n  \"departmentStatus\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Departments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/departments" }
+        },
+        {
+          "name": "Get Department by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/departments/1" }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/departments/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"Cardiology\",\n  \"description\": \"Advanced heart and cardiovascular treatment center\",\n  \"floorNumber\": 2,\n  \"departmentStatus\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Department",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/departments/1" }
+        }
+      ]
+    },
+    {
+      "name": "Module 2 - Doctor Management",
+      "item": [
+        {
+          "name": "Add Doctor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/doctors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorName\": \"Dr. Arun Kumar\",\n  \"email\": \"arun@hospital.com\",\n  \"phone\": \"9876543210\",\n  \"specialization\": \"Cardiologist\",\n  \"qualification\": \"MBBS, MD\",\n  \"consultationFee\": 700,\n  \"departmentId\": 1,\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Doctors",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors" }
+        },
+        {
+          "name": "Get Doctor by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/1" }
+        },
+        {
+          "name": "Update Doctor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/doctors/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorName\": \"Dr. Arun Kumar\",\n  \"email\": \"arun@hospital.com\",\n  \"phone\": \"9876543210\",\n  \"specialization\": \"Cardiologist\",\n  \"qualification\": \"MBBS, MD, DM\",\n  \"consultationFee\": 750,\n  \"departmentId\": 1,\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Doctor",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/doctors/1" }
+        },
+        {
+          "name": "Get Doctors by Department",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/department/1" }
+        },
+        {
+          "name": "Filter Doctors by Specialization",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/specialization/Cardiologist" }
+        },
+        {
+          "name": "Get Available Doctors",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/available" }
+        }
+      ]
+    },
+    {
+      "name": "Module 3 - Patient Management",
+      "item": [
+        {
+          "name": "Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/patients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientName\": \"Rahul Sharma\",\n  \"email\": \"rahul@gmail.com\",\n  \"phone\": \"9876543211\",\n  \"dateOfBirth\": \"2002-05-15\",\n  \"gender\": \"MALE\",\n  \"bloodGroup\": \"O+\",\n  \"address\": \"Mysuru, Karnataka\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Patients",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/patients" }
+        },
+        {
+          "name": "Get Patient by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/1" }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/patients/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientName\": \"Rahul Sharma\",\n  \"email\": \"rahul@gmail.com\",\n  \"phone\": \"9876543211\",\n  \"dateOfBirth\": \"2002-05-15\",\n  \"gender\": \"MALE\",\n  \"bloodGroup\": \"O+\",\n  \"address\": \"Vijayanagar, Mysuru, Karnataka\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/patients/1" }
+        },
+        {
+          "name": "Search Patient by Name",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/search?name=Rahul" }
+        },
+        {
+          "name": "Find Patient by Phone",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/phone/9876543211" }
+        }
+      ]
+    },
+    {
+      "name": "Module 4 - Appointment Management",
+      "item": [
+        {
+          "name": "Book Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/appointments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-20\",\n  \"appointmentTime\": \"10:30:00\",\n  \"reason\": \"Regular heart checkup\",\n  \"status\": \"BOOKED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Appointments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments" }
+        },
+        {
+          "name": "Get Appointment by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/1" }
+        },
+        {
+          "name": "Reschedule Appointment",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/appointments/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-21\",\n  \"appointmentTime\": \"11:00:00\",\n  \"reason\": \"Regular heart checkup (rescheduled)\",\n  \"status\": \"CONFIRMED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Appointment",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/appointments/1" }
+        },
+        {
+          "name": "Get Appointments by Patient",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/patient/1" }
+        },
+        {
+          "name": "Get Appointments by Doctor",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/doctor/1" }
+        },
+        {
+          "name": "Get Appointments by Date",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/date/2026-12-20" }
+        },
+        {
+          "name": "Update Appointment Status",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/appointments/1/status/CONFIRMED" }
+        }
+      ]
+    },
+    {
+      "name": "Module 5 - Medical Record Management",
+      "item": [
+        {
+          "name": "Create Medical Record",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/medical-records",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentId\": 1,\n  \"symptoms\": \"Chest discomfort and fatigue\",\n  \"diagnosis\": \"Requires further clinical evaluation\",\n  \"prescription\": \"As prescribed by the doctor\",\n  \"notes\": \"Follow-up recommended\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Medical Records",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/medical-records" }
+        },
+        {
+          "name": "Get Medical Record by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/medical-records/1" }
+        },
+        {
+          "name": "Update Medical Record",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/medical-records/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentId\": 1,\n  \"symptoms\": \"Chest discomfort and fatigue\",\n  \"diagnosis\": \"Mild hypertension - stable\",\n  \"prescription\": \"Tab. Amlodipine 2.5mg OD\",\n  \"notes\": \"Follow-up after 4 weeks\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Medical Record",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/medical-records/1" }
+        },
+        {
+          "name": "Get Patient Medical History",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/medical-records/patient/1" }
+        },
+        {
+          "name": "Get Records Created by Doctor",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/medical-records/doctor/1" }
+        }
+      ]
+    },
+    {
+      "name": "Module 6 - Payment Management",
+      "item": [
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/payments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"appointmentId\": 1,\n  \"amount\": 700,\n  \"paymentMethod\": \"UPI\",\n  \"paymentStatus\": \"PAID\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Payments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/payments" }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/1" }
+        },
+        {
+          "name": "Update Payment",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/payments/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"appointmentId\": 1,\n  \"amount\": 700,\n  \"paymentMethod\": \"UPI\",\n  \"paymentStatus\": \"REFUNDED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Payment",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/payments/1" }
+        },
+        {
+          "name": "Get Patient Payment History",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/patient/1" }
+        },
+        {
+          "name": "Filter Payments by Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/status/PAID" }
+        },
+        {
+          "name": "Get Payment by Appointment",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/appointment/1" }
+        }
+      ]
+    }
+  ]
+}
